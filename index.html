@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+  <div id="form-section">
+    <div class="heading-form">About</div>
+    <div class="fill">
+      <div class="box">
+        <label for="first-name">First Name</label>
+        <input type="text" id="first-name" class="box1">
+      </div>
+      <div class="box">
+        <label for="middle-name">Middle Name</label>
+        <input type="text" id="middle-name" class="box1">
+      </div>
+      <div class="box">
+        <label for="last-name">Last Name</label>
+        <input type="text" id="last-name" class="box1">
+      </div>
+      <div class="box">
+        <label for="your-image">Photo</label>
+        <input type="file" id="your-image" class="box1" accept="image/*">
+      </div>
+      <div class="box">
+        <label for="designation">Designation</label>
+        <input type="text" id="designation" class="box1">
+      </div>
+      <div class="box">
+        <label for="address">Address</label>
+        <input type="text" id="address" class="box1">
+      </div>
+      <div class="box">
+        <label for="email">Email</label>
+        <input type="text" id="email" class="box1">
+      </div>
+      <div class="box">
+        <label for="phone-number">Phone Number</label>
+        <input type="text" id="phone-number" class="box1">
+      </div>
+      <div class="box">
+        <label for="summary">Summary</label>
+        <input type="text" id="summary" class="box1">
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="heading-form">Achievements</div>
+      <button type="button" onclick="addAchievement()" class="add-button">+ Add Achievement</button>
+    </div>
+    <div id="achievements-container"></div>
+
+    <div class="section-header">
+      <div class="heading-form">Experience</div>
+      <button type="button" onclick="addExperience()" class="add-button">+ Add Experience</button>
+    </div>
+    <div id="experience-container"></div>
+
+    <div class="section-header">
+      <div class="heading-form">Education</div>
+      <button type="button" onclick="addEducation()" class="add-button">+ Add Education</button>
+    </div>
+    <div id="education-container"></div>
+
+    <div class="section-header">
+      <div class="heading-form">Skills</div>
+      <button type="button" onclick="addSkills()" class="add-button">+ Add Skill</button>
+    </div>
+    <div id="skills-container"></div>
+
+    <button class="primary" onclick="generateResume()">Generate Resume</button>
+  </div>
+
+  <div id="resume-section1" class="hidden">
+    <div class="main">
+      <div class="main-green">
+        <img src="" alt="photo" id="resume-photo">
+        <p id="resume-name"></p>
+        <p id="resume-designation"></p>
+
+        <div class="heading">ABOUT</div>
+        <p id="resume-phone"></p>
+        <p id="resume-email"></p>
+        <p id="resume-address"></p>
+        <p id="resume-summary"></p>
+
+        <div class="heading">SKILLS</div>
+        <div id="resume-skills-list"></div>
+      </div>
+      <div class="main-white">
+        <div class="heading">ACHIEVEMENTS</div>
+        <div id="resume-achievements-list" class="section-item"></div>
+
+        <div class="heading">EDUCATION</div>
+        <div id="resume-education-list" class="section-item"></div>
+
+        <div class="heading">EXPERIENCE</div>
+        <div id="resume-experience-list" class="section-item"></div>
+      </div>
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+      <button class="primary" id="edit-button" onclick="goBack()">Edit Info</button>
+      <button class="primary" id="download-button" onclick="downloadPDF()">Download as PDF</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
